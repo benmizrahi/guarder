@@ -4,6 +4,9 @@
 
 **Guarder** is a high-performance gRPC Service Extension (`ext_proc`) written in Go that acts as an edge security checkpoint for LLMs and AI applications. Positioned directly within Envoy Proxy, Guarder inspects incoming prompts in real-time, executing fast edge inference with **LiteRT** to block prompt injections, policy violations, and malicious content before requests ever reach your backend models.
 
+> [!IMPORTANT]
+> **Disclaimer:** This is not an official Google product. This code is provided "as-is" as a demonstration only to illustrate a potential solution. The code does not constitute a Google product or service of any kind, and Google offers no support, warranties, or liability of any kind with its regard. Whoever chooses to use this code accepts all responsibility related to it, including for its implementation, use, and ongoing maintenance. For the avoidance of doubt, this code is not eligible for the Google Open Source Software Vulnerability Rewards Program.
+
 ---
 
 ## ✨ Features
