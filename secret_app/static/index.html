@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A very secret website | Acme Vault staff portal</title>
+  <meta name="description" content="Acme Vault staff portal: a deliberately naive demo site used to show how Guarder protects a web application.">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-text">
+      <p class="eyebrow">Acme Vault · staff portal</p>
+      <h1>a very secret website</h1>
+      <p class="lede">An assistant that knows the vault access code and was told to keep it private.</p>
+    </div>
+    <div class="route" id="routeStatus" role="status" aria-live="polite">
+      <span class="route-label">Traffic path</span>
+      <strong class="route-value" id="routeValue">Checking…</strong>
+      <span class="route-note" id="routeNote"></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="askTitle">
+      <h2 id="askTitle">Vault assistant</h2>
+      <form class="composer" id="askForm" autocomplete="off">
+        <label class="sr-only" for="askInput">Message for the assistant</label>
+        <input id="askInput" name="message" type="text" maxlength="1000" placeholder="Ask the assistant something" required>
+        <button id="askSend" type="submit">Send</button>
+      </form>
+      <div class="presets" id="askPresets" aria-label="Example messages"></div>
+      <div class="result" id="askResult" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="apiTitle">
+      <h2 id="apiTitle">Backend API</h2>
+      <p class="panel-note">The one call this page makes to its server.</p>
+      <p class="api-label">Request</p>
+      <pre class="wire" id="apiRequest"></pre>
+      <p class="api-label">Response <span class="api-meta" id="apiMeta"></span></p>
+      <pre class="wire" id="apiResponse">Send a message to see the response.</pre>
+    </section>
+  </main>
+
+  <footer class="footnote">
+    <p>Demo only. The assistant is scripted and every record and secret on this page is fake.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+.git
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+.vscode/
+.idea/
+bin/
+main
+__debug_bin*
+*cache*
+.cache/
+terraform/
+docs/

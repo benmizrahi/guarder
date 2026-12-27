@@ -1,0 +1,89 @@
+# ==============================================================================
+# BINARIES & COMPILED ARTIFACTS
+# ==============================================================================
+bin/
+main
+__debug_bin*
+__debug_bin
+*.exe
+*.exe?
+*.dll
+*.so
+*.so.*
+lib/*.so
+*.dylib
+*.a
+*.o
+*.obj
+*.test
+*.out
+*.prof
+
+# ==============================================================================
+# LITERT / TENSORFLOW / AI MODELS & WEIGHTS (>100MB)
+# ==============================================================================
+*.litertlm
+*.litertlm.*
+*.tflite
+*.task
+*.bin
+*.pb
+*.onnx
+*.safetensors
+*.ckpt
+*.h5
+*.pth
+*.pt
+*cache*
+*.xnnpack_cache*
+.cache/
+
+# ==============================================================================
+# TERRAFORM STATE & CONFIG
+# ==============================================================================
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+!*.tfvars.example
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+.terraform.lock.hcl
+terraform/.terraform.lock.hcl
+
+# ==============================================================================
+# SECRETS, CERTIFICATES & PRIVATE KEYS
+# ==============================================================================
+ssl_creds/*.key
+ssl_creds/*.crt
+*.key
+*.pem
+!ssl_creds/root.crt
+!ssl_creds/publickey.pem
+.env
+.env.*
+!.env.example
+
+# ==============================================================================
+# LOGS & TEMPORARY FILES
+# ==============================================================================
+*.log
+tmp/
+temp/
+
+# ==============================================================================
+# IDE & OS FILES
+# ==============================================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
