@@ -1,6 +1,19 @@
-# Guarder 🛡️
+<p align="center">
+  <img src="assets/guarder_logo.jpg" alt="Guarder logo" width="180">
+</p>
 
-> Real-time LLM Edge Security Firewall & Envoy External Processor (`ext_proc`) powered by LiteRT.
+<h1 align="center">Guarder 🛡️</h1>
+
+<p align="center">
+  Real-time LLM Edge Security Firewall &amp; Envoy External Processor (<code>ext_proc</code>) powered by LiteRT.
+</p>
+
+<p align="center">
+  <a href="https://github.com/benmizrahi/guarder/actions/workflows/ci.yml"><img src="https://github.com/benmizrahi/guarder/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"></a>
+  <img src="https://img.shields.io/github/go-mod/go-version/benmizrahi/guarder" alt="Go version">
+  <img src="https://img.shields.io/badge/status-demo%20%2F%20not%20an%20official%20Google%20product-orange" alt="Status: demo, not an official Google product">
+</p>
 
 **Guarder** is a high-performance gRPC Service Extension (`ext_proc`) written in Go that acts as an edge security checkpoint for LLMs and AI applications. Positioned directly within Envoy Proxy, Guarder inspects incoming prompts in real-time, executing fast edge inference with **LiteRT** to block prompt injections, policy violations, and malicious content before requests ever reach your backend models.
 
@@ -8,6 +21,23 @@
 > **Disclaimer:** This is not an official Google product. This code is provided "as-is" as a demonstration only to illustrate a potential solution. The code does not constitute a Google product or service of any kind, and Google offers no support, warranties, or liability of any kind with its regard. Whoever chooses to use this code accepts all responsibility related to it, including for its implementation, use, and ongoing maintenance. For the avoidance of doubt, this code is not eligible for the Google Open Source Software Vulnerability Rewards Program.
 
 ---
+
+## 📚 Table of Contents
+
+- [Features](#features)
+- [Architecture](#architecture)
+- [Quick Start](#quick-start)
+- [Configuration & Environment Variables](#configuration)
+- [Performance Benchmarks & Traffic Behavior](#performance)
+- [Why Edge LLM Security?](#why-edge-llm-security)
+- [Interactive Admin Console & REST API](#admin-console)
+- [Testing & Quality](#testing)
+- [Contributing & Security](#contributing)
+- [License](#license)
+
+---
+
+<a id="features"></a>
 
 ## ✨ Features
 
@@ -23,6 +53,8 @@
 
 ---
 
+<a id="architecture"></a>
+
 ## 🏗️ Architecture
 
 ```mermaid
@@ -37,6 +69,8 @@ graph LR
 ```
 
 ---
+
+<a id="quick-start"></a>
 
 ## 🚀 Quick Start
 
@@ -94,6 +128,8 @@ make docker-down
 
 ---
 
+<a id="configuration"></a>
+
 ## ⚙️ Configuration & Environment Variables
 
 | Environment Variable | Description | Default |
@@ -109,6 +145,8 @@ make docker-down
 | `PORT` | Cloud Run single-port mode (multiplexes gRPC + Admin) | *(empty)* |
 
 ---
+
+<a id="performance"></a>
 
 ## ⚡ Performance Benchmarks & Traffic Behavior
 
@@ -199,6 +237,8 @@ ghz \
 ```
 
 ---
+
+<a id="why-edge-llm-security"></a>
 
 ## 🧠 Why Edge LLM Security? (Semantic vs. Regex WAF)
 
@@ -295,6 +335,8 @@ graph TD
 * **Guarder Verdict**: ⛔ **`BLOCK`** (Detected unauthorized internal strategy probing).
 
 ---
+
+<a id="admin-console"></a>
 
 ## 🖥️ Interactive Admin Console & REST API
 
@@ -440,6 +482,8 @@ Monitor system-level metrics, GPU accelerator utilization, and latency percentil
 
 ---
 
+<a id="testing"></a>
+
 ## 🛠️ Testing & Quality
 
 Run unit and integration tests across the project:
@@ -457,6 +501,16 @@ make vet
 
 ---
 
+<a id="contributing"></a>
+
+## 🤝 Contributing & Security
+
+Issues and pull requests are welcome on a best-effort basis. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and [SECURITY.md](SECURITY.md) for how to report a security problem.
+
+---
+
+<a id="license"></a>
+
 ## 📄 License
 
-Copyright 2026 Google LLC. Distributed under the Apache License Version 2.0. See `LICENSE` for details.
+Copyright 2026 Google LLC. Distributed under the Apache License Version 2.0. See [LICENSE](LICENSE) for details.

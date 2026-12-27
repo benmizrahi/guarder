@@ -134,13 +134,13 @@ flowchart TD
     L --> C
 ```
 
-### 4.1 In-Process LiteRT C++ Engine ([`pkg/litert`](file:///usr/local/google/home/benmizrahi/gitonborg/guarder/pkg/litert))
+### 4.1 In-Process LiteRT C++ Engine ([`pkg/litert`](../pkg/litert))
 - Embedded directly into Go via CGo using `liblitert-lm.so`.
 - Loads memory-mapped weights (Gemma 4 E2B, `gemma-4-E2B-it.litertlm`) on initialization.
 - Hardware-accelerated across GPU (WebGPU / Vulkan) and multi-core CPU.
 - Generates structured classification tokens (`BLOCK` / `ALLOW` + confidence score).
 
-### 4.2 Envoy `ext_proc` Protocol Callout Engine ([`edge_check`](file:///usr/local/google/home/benmizrahi/gitonborg/guarder/edge_check))
+### 4.2 Envoy `ext_proc` Protocol Callout Engine ([`edge_check`](../edge_check))
 - Implements `envoy.service.ext_proc.v3.ExternalProcessorServer`.
 - Inspects `request_headers` (URI paths, query strings, injection headers) and `request_body` (streamed prompt payloads).
 - Returns `ImmediateResponse(403 Forbidden)` on policy violations to drop attacks immediately at the proxy edge.
@@ -151,11 +151,11 @@ flowchart TD
 - **`🔒 PII & Secret DLP`:** Intercepts leaks of API keys, AWS credentials, private encryption tokens, and financial/personal data.
 - **`🤖 Strict Shield`:** High-paranoia mode with aggressive jailbreak containment.
 
-### 4.4 Non-Blocking BigQuery Streaming ([`pkg/telemetry`](file:///usr/local/google/home/benmizrahi/gitonborg/guarder/pkg/telemetry))
+### 4.4 Non-Blocking BigQuery Streaming ([`pkg/telemetry`](../pkg/telemetry))
 - Dedicated worker pools push audit events asynchronously to Google Cloud Pub/Sub and BigQuery DAY-partitioned tables (`guarder_telemetry.audit_logs`).
 - Zero latency overhead added to the live edge traffic path.
 
-### 4.5 Interactive PoC Admin Console ([`edge_check/admin_server.go`](file:///usr/local/google/home/benmizrahi/gitonborg/guarder/edge_check/admin_server.go))
+### 4.5 Interactive PoC Admin Console ([`edge_check/admin_server.go`](../edge_check/admin_server.go))
 - **Playground & Simulator:** 1-click test attack vectors (*Prompt Injection, SQLi, Secret Leak, Social Engineering, RCE, Safe Prompt*) executing directly against the live LiteRT model.
 - **Guardrail Manager:** Live editing and deployment of system instructions without container restarts.
 - **Live Traffic Feed:** Real-time log inspector with instant filters (All / Blocked / Allowed) and deep links to Google Cloud BigQuery Studio.
